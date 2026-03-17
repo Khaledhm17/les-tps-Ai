@@ -1,0 +1,55 @@
+# Base de faits (facts)
+facts = [
+    "animal a des plumes",
+    "animal a un long cou",
+    "animal a de longues pattes"
+]
+
+# Base de règles
+rules = [
+    {
+        "conditions": ["animal vole", "animal pond des oeufs"],
+        "conclusion": "animal est un oiseau"
+    },
+    {
+        "conditions": ["animal a des plumes"],
+        "conclusion": "animal est un oiseau"
+    },
+    {
+        "conditions": [
+            "animal est un oiseau",
+            "animal a un long cou",
+            "animal a de longues pattes"
+        ],
+        "conclusion": "animal est une autruche"
+    }
+]
+
+# Fonction de chaînage avant
+def forward_chaining(facts, rules):
+    new_fact_added = True
+
+    while new_fact_added:
+        new_fact_added = False
+
+        for rule in rules:
+            # Vérifier si toutes les conditions sont dans les faits
+            if all(cond in facts for cond in rule["conditions"]):
+                
+                # Si la conclusion n'est pas déjà dans les faits
+                if rule["conclusion"] not in facts:
+                    print(f"Règle appliquée: {rule}")
+                    print(f"--> Nouveau fait ajouté: {rule['conclusion']}\n")
+                    
+                    facts.append(rule["conclusion"])
+                    new_fact_added = True
+
+    return facts
+
+# Exécution
+final_facts = forward_chaining(facts, rules)
+
+# Résultat final
+print("=== Base de faits finale ===")
+for fact in final_facts:
+    print("-", fact)
